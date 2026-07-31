@@ -27,6 +27,14 @@ export interface Museum {
     accessibilityGuide: AccessibilityGuide
 }
 
+export interface MuseumDetail extends Museum {
+
+}
+
 export const fetchMuseum = ():Promise<Museum[]> =>
     fetch(`${BASE_URL}/museums`)
         .then((res) => res.json())
+
+export const fetchMuseumById = (id: string): Promise<MuseumDetail> =>
+    fetch(`${BASE_URL}/museums/${id}`)
+        .then((res) => res.json()); 

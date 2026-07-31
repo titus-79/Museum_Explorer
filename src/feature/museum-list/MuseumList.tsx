@@ -19,6 +19,8 @@ function MuseumList() {
         <ul>
             {museumList.map((museum) => (
                 <li key={museum.id}
+                    onClick={() => {
+                        navigate(`/detail/${museum.id}`)}}
                     style={{ cursor: "pointer"}}>
                         <h2>{museum.name}</h2>
                         <img src={museum.image} alt={museum.name} />
