@@ -1,12 +1,4 @@
-interface Exhibition {
-    id: string;
-    title: string;
-    theme: string;
-    shortDescription: string;
-    startDate: string;
-    endDate: string;
-    type: string;
-}
+import {type Exhibition} from "./../../service/exhibitionService"
 
 interface MuseumCardProps {
     name: string;
@@ -33,3 +25,5 @@ function MuseumCard({name, description, address, exhibitions}: MuseumCardProps) 
     )
 
 }
+
+export default MuseumCard;
