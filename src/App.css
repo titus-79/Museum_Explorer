@@ -48,3 +48,8 @@ p, span {
     margin: 20px;
     width: 350px;
 }
+
+.searchBarContainer {
+    display: flex;
+    justify-content: flex-end;
+}

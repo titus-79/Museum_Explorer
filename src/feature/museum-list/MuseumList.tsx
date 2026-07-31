@@ -5,6 +5,7 @@ import { useNavigate } from "react-router";
 function MuseumList() {
     const [museumList, setMuseumList] = useState<Museum[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
+    const [searchTerm, setSearchTerm] = useState("");
     const navigate = useNavigate()
 
     useEffect(() => {
@@ -13,11 +14,29 @@ function MuseumList() {
             .finally(() => setLoading(false));
     }, []);
 
+    const filteredMuseum = museumList.filter((museum) => {
+        const search = searchTerm.toLowerCase();
+        return (
+            museum.name.toLowerCase().includes(search) ||
+            museum.city.toLowerCase().includes(search)
+        );
+    });
+
+    if (loading) return <p>Chargement...</p>
+
     return (
         <main>
         <h1>Museum Explorer</h1>
+        <div className="searchBarContainer">
+            <input
+                type="text"
+                placeholder="Rechercher par nom ou ville..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+            />
+        </div>
         <ul className="museumListContainer">
-            {museumList.map((museum) => (
+            {filteredMuseum.map((museum) => (
                 <li className="museumList"
                     key={museum.id}
                     onClick={() => {
