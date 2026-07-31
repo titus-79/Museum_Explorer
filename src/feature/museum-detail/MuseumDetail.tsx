@@ -34,6 +34,7 @@ function MuseumDetail() {
 
     return (
         <>
+            <button onClick={() => navigate(-1)}>Retour</button>
             <h1>Fiche de présentation</h1>
             <MuseumCard
                 name={museum.name}

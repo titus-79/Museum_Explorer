@@ -16,14 +16,15 @@ function MuseumList() {
     return (
         <main>
         <h1>Museum Explorer</h1>
-        <ul>
+        <ul className="museumListContainer">
             {museumList.map((museum) => (
-                <li key={museum.id}
+                <li className="museumList"
+                    key={museum.id}
                     onClick={() => {
                         navigate(`/detail/${museum.id}`)}}
                     style={{ cursor: "pointer"}}>
                         <h2>{museum.name}</h2>
-                        <img src={museum.image} alt={museum.name} />
+                        <img src={museum.image} alt={museum.name} width={300}/>
                         <h3>{museum.city}</h3>
 
                 </li>
