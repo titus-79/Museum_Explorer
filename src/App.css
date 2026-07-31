@@ -53,3 +53,9 @@ p, span {
     display: flex;
     justify-content: flex-end;
 }
+
+.mapWrapper {
+    position: relative;
+    z-index: 0;
+    height: 300px; /* Leaflet a besoin d'une hauteur explicite, sinon la carte ne s'affiche pas du tout */
+}

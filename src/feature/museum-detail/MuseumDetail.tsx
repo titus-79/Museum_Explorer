@@ -41,6 +41,8 @@ function MuseumDetail() {
                 description={museum.description}
                 address={museum.address}
                 exhibitions={exhibitions}
+                latitude={museum.location.latitude}
+                longitude={museum.location.longitude}
             />
         </>
     )
