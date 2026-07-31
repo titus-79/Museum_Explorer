@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+skinparam actorStyle Hollow
+
+actor "Visiteur" as User
+actor "Utilisateur connecté" as UserConnect
+actor "Administrateur" as Admin
+
+rectangle "Museum Explorer" { 
+usecase "Afficher la liste des musées" as UC1
+usecase "Afficher les detail des musées" as UC2
+usecase "Afficher le guide detaillé pour les personnes en situation de handicap" as UC3
+
+usecase "Ajouter un musée à ses favoris" as UC5
+usecase "Ajouter un nouveau musée" as UC6
+usecase "Modifier les rensignement pratique d'un musée" as UC7
+usecase "Ajouter une exposition à un musée" as UC8
+usecase "Recherche à partir du nom, de leur ville ou du domaine" as UC10
+}
+
+UC1 <-.- UC10
+UC2 <-.- UC3
+
+User -> UC1
+User --> UC2
+
+
+UserConnect --> UC5
+
+Admin --> UC6
+Admin --> UC7
+Admin --> UC8
+
+User <|- UserConnect
+
+@enduml
